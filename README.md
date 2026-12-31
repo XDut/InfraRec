@@ -1,87 +1,148 @@
-# InfraResWM Studio — v4.2 visualization release
+# InfraRec — Latent Dynamics Model for Infrastructure Reconstruction
 
-Open `InfraResWM.html` in a modern browser. The World Studio is a dependency-free, interactive, orthographic 3D canvas visualization. Choose a reconstruction category and a trajectory (neural forecast, observed, persistence), then scrub the timeline or play it. Drag to orbit, scroll or use +/- to zoom; keyboard arrows operate the focused canvas. Auto orbit can be disabled. The visual city is fictional, and the fraction of illustrative building capacity corresponds to the selected count divided by the maximum count among the compared trajectories; it is not an estimated physical restoration percentage. Between fiscal-year points the counts are linearly interpolated solely for display. No building-level predictions or live surveillance are performed.
+InfraRec is a research prototype for forecasting **aggregate infrastructure reconstruction trajectories** after a disaster. It learns a compact latent representation from historical recovery counts and pooled regional covariates, then evolves that representation recurrently to predict future cumulative reconstruction counts.
 
-All existing model weights, benchmark data, API handlers and the chronological audit are retained; no new training or real-world validation is claimed. The main dashboard still uses the v4.0 forecast ensemble, while the v4.1 audit is separate. See `studio_tests.json` for the additional UI checks. Screenshots are from Chromium. Live API connectivity remains unverified, and TerraMind remains future work.
+**This is a latent-dynamics forecasting model, not a complete world model.** It does not learn a general-purpose, spatially grounded representation of the world; simulate all relevant physical or social processes; model interventions or actions; or reconstruct infrastructure at building level. The browser's 3D city is a procedural illustration of aggregate forecasts, not a learned environment.
 
-## Prior research release documentation
-# InfraResWM v4.1 — chronological validation release
+## Access the application
 
-The main HTML forecast retains the v4.0 trained weights and fixed benchmark. The new uncertainty audit tab reports a **separate** experiment with stricter chronological and community-disjoint splitting. Run `python chronological_audit.py` to reproduce the five audit checkpoints, audit split, and report. All outcomes used for fitting, early stopping and calibration end FY2015. Test outcomes are FY2016–17. The test communities have been examined in earlier releases, so this is not new external validation.
+**To open the live application, click the Netlify deployment link above**
 
-The 90% nominal group residual interval covers all 12 held-out groups, but is extremely wide (median individual interval width about 39,713 units). Group/time exchangeability is unverified. The paired group bootstrap comparison with the ablation is inconclusive. This does not establish useful calibrated prediction or generalization.
+## What the model does
 
-`TerraMind_acceptance.ipynb` is an **unexecuted** internet-enabled Colab setup and official sample inference check, not the final model. It uses the public official TerraTorch model registry, downloads the full checkpoint, verifies its ZIP integrity, normalizes the official sample images with published pretraining statistics, and attempts pooled embeddings and server-side provider checks. Notebook Python cells were syntax-checked only. Successful sample inference would still not establish recovery-prediction validity, event-aligned embeddings, or browser CORS. The current mounted checkpoint is incomplete and external DNS fails; see `integration_diagnostics_v4_1.json`. No TerraMind model weights bundled. The v4.0 Nepal external comparison is unchanged.
+- Uses two years of historical cumulative reconstruction counts, category information, time, and pooled regional covariates.
+- Regional covariates include annual Black Marble nighttime-light statistics and NASA POWER temperature and precipitation summaries.
+- Encodes the input into a 12-dimensional latent state.
+- Applies two recurrent latent transition steps and a non-negative output increment to forecast the next two fiscal years.
+- Averages three independently seeded latent-dynamics models for the main ensemble forecast.
+- Includes GRU, no-satellite/weather ablation, persistence, and linear-count baselines for comparison.
 
-## Original v4.0 notes (retained for reproducibility)
+The model predicts cumulative counts in the supplied reconstruction dataset. It does not predict physical condition, functionality, damage, asset-level restoration, or a final recovery-plan completion percentage.
 
-# InfraResWM v4.0 — weather-conditioned research release
+## Data and experimental scope
 
-## Run the application
-Open `InfraResWM.html` in Chrome or Edge. Model inference, embedded historical
-data and the spectral sample audit run locally. Internet is required only for
-optional data-provider requests. No API keys are embedded. No server is required.
-This release is a research prototype, not an operational resilience assessment.
+The bundled benchmark concerns **one historical disaster in Japan**. It combines Japan Reconstruction Agency reconstruction records with pooled regional covariates derived from World Bank Black Marble annual ADM2 statistics and NASA POWER monthly temperature (`T2M`) and precipitation (`PRECTOTCORR`) data.
 
-## What changed
-The uploaded NASA POWER precipitation file (735 grid-year records, 8,820
-monthly values) is now part of real-data training, alongside temperature,
-Black Marble nighttime-light statistics and actual cumulative reconstruction
-counts. Three latent recurrent networks, a GRU, and an ablation were trained
-on CPU. The model observes two historical years and forecasts two years.
-Features are pooled regional statistics, not asset-specific conditions.
-No future plan totals or future-year weather values enter inputs.
+The main training pipeline creates windows at forecast origins 2013, 2014, and 2015. Training and validation use origins through 2014; the held-out test uses origin 2015 and forecasts FY2016–FY2017. Communities are split using `split.json`. This is a retrospective, within-event benchmark, not evidence of transfer to other disasters or countries. FY2016 outcomes occur in training/validation windows for other groups, so the test is not a fully year-disjoint evaluation.
 
-NASA POWER historical temperature/precipitation responses, or locally imported
-CSV files, can refresh the corresponding historical FY2014–2015 input fields
-after validating the complete grid. Refreshed inference is separate from the
-fixed benchmark. A reset returns to the original inputs. FEMA and GIBS
-are context/metadata only. AppEEARS remains a portal link. Live DNS failed
-in the development runtime; fixture tests are not live connectivity tests.
+The model uses pooled regional statistics, not asset-specific or pixel-level observations. It does not receive future weather or satellite covariates, and it has no final-plan denominator.
 
-The dashboard has a dark responsive layout, navigation, cohort controls,
-forecast visualization, context trend plots, metrics, CSV export, API status,
-and the satellite sample audit and Nepal stress test.
+### Reported benchmark results
 
-## Evaluation
-See report.json. Community-separated test set: 18 series in 12 groups;
-112 training windows and 32 validation windows. One event only.
-Log-count MAE 0.574416, absolute count MAE 260.165. The no-geospatial baseline
-has log MAE 0.575825, and linear forecasting has count MAE 229.583.
-These results do not demonstrate a robust benefit from the added features.
-The previous independent Nepal auxiliary-model test is retained, not
-relabelled as a test of the new model: its error was 30.1% vs 1.8% for
-linear growth. No new independent longitudinal observations were supplied.
-Validation residual coverage is exploratory, not a calibrated guarantee.
+The values below are from the bundled `report.json` and are reproduced by `train.py`:
 
-## TerraMind blockers
-The mounted checkpoint is 182190080 bytes rather than the expected 211873402
-and is not a complete ZIP-format PyTorch archive. The supplied TerraTorch
-source archive is intact; several dependencies (including timm and torchgeo)
-are unavailable and external DNS fails. See integration_diagnostics.json.
-No TerraMind inference, embedding integration or ONNX export was completed.
-The included spectral audit computes aggregate raw-band statistics from
-official Sentinel-2 examples, not neural embeddings. These sample images
-are not aligned with the recovery series. No learned image-conditioned
-recovery forecasting is claimed.
+| Test model / baseline | Log-count MAE | Count MAE |
+|---|---:|---:|
+| Three-model latent ensemble | 0.5744 | 260.17 |
+| GRU | 0.5773 | 281.90 |
+| No satellite/weather ablation | 0.5758 | 263.90 |
+| Persistence | 0.7974 | 364.56 |
+| Linear counts | 0.6290 | 229.58 |
 
-## Reproduce
-Install dependencies in requirements.txt in a compatible Python environment.
-From this directory:
-- `python train.py` trains on the included processed CSVs.
-- `python build_html.py` embeds the report, context and audit.
-- `python test.py` runs browser fixture/parity tests with Chromium at
-  /usr/bin/chromium (adjust path for other systems).
-- `python prepare.py /path/to/ntl_adm2_annual.csv temperature_source.csv precipitation_source.csv`
-  rebuilds pooled covariates from the original Black Marble CSV (not
-  bundled due to size) and the included NASA files.
-- `python image_audit.py /path/to/terramind-main.zip` reproduces sample audit.
-- `python external_test.py` reproduces the previous auxiliary Nepal experiment.
+The ensemble has slightly lower log-count MAE than the ablation, but the difference is small. The linear-count baseline has lower count MAE than the ensemble. These results do **not** establish a robust or practically important benefit from the geospatial/weather covariates.
 
-Original Japanese Reconstruction Agency counts are retained in observations.csv.
-The benchmark uses the existing group split (split.json), and pooled regional
-features in regional_context.csv. External source links are in external_test.json.
-No raw location-specific infrastructure outputs are provided.
+## Chronological audit
 
-## Final UI label revision
-Removed the header subtitle suffix only. All model code and weights are unchanged. Included screenshots document the preceding v4.2 layout and may still show the former suffix.
+`chronological_audit.py` is a separate, stricter retrospective experiment. It creates a group-disjoint train/validation/calibration/test split, fits a separate ensemble, and writes `chronological_audit.json` and five `audit_*.pt` checkpoints.
+
+Its test has 12 held-out groups and 18 series, with forecasts through FY2017. The latent ensemble's test log-count MAE is 0.6115; the no-satellite/weather ablation's is 0.6023. The paired group bootstrap interval for the difference includes zero. The nominal 90% group-residual interval is extremely wide (median individual width about 39,713 counts). Coverage is a diagnostic, not a guarantee: group/time exchangeability is unverified. Earlier project development examined these test communities, so this is not fresh prospective validation.
+
+## Browser visualization
+
+For the hosted version, use the Netlify deployment link in [Access the application](#access-the-application). To run the bundled copy locally, open `InfraResWM.html` in a modern browser. It is a self-contained interactive dashboard with an illustrative procedural 3D scene, cohort and trajectory selection, timeline playback, forecast/observed/persistence views, context plots, CSV export, and optional external data-provider controls.
+
+The scene is **not** a learned spatial reconstruction. Building-like elements are illustrative; their displayed capacity fraction is scaled relative to the maximum count among the selected trajectories. Intermediate timeline values are linearly interpolated for display. The visualization should not be interpreted as building-level predictions or a physical restoration percentage.
+
+The browser dashboard embeds the forecast report, covariates, image-sample statistics, and supporting audit data at build time. `template.html` is the source template; `build_html.py` embeds the JSON/CSV-derived data to regenerate `InfraResWM.html`.
+
+## Optional TerraMind / image audit
+
+TerraMind is **not integrated into the recovery model**. `TerraMind_acceptance.ipynb` is an unexecuted Colab acceptance experiment for loading the official pretrained TerraMind model and checking inference on public demonstration Sentinel-2 samples. Those samples are not aligned to the Japanese recovery observations and were not used to train the recovery forecaster.
+
+`image_audit.py` computes aggregate raw-band statistics from official sample TIFFs; it does not produce learned embeddings, detect assets, geolocate infrastructure, or predict damage. `image_sample.json` contains a permuted sample of raw pixel values used by the browser spectral audit. No TerraMind weights are included, and the recorded diagnostics show an incomplete/invalid checkpoint and missing dependencies in the prior runtime. Do not describe this repository as having a trained satellite-image encoder or image-conditioned recovery model.
+
+## Reproduction
+
+Use Python 3.10+ in a virtual environment. Install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Train the main models and regenerate `report.json` plus the main checkpoints:
+
+```bash
+python train.py
+```
+
+Regenerate the browser dashboard:
+
+```bash
+python build_html.py
+```
+
+Run the browser tests (requires Playwright and a Chromium browser; `test.py` currently hard-codes `/usr/bin/chromium`):
+
+```bash
+python -m playwright install chromium
+python test.py
+```
+
+Run the separate chronological audit:
+
+```bash
+python chronological_audit.py
+```
+
+Run the exploratory Nepal auxiliary growth experiment:
+
+```bash
+python external_test.py
+```
+
+This Nepal experiment trains a separate normalized growth model and compares it with simple baselines on one country-level programme series. It is **not** a test of the main latent-dynamics ensemble and does not establish cross-disaster generalization.
+
+Rebuild pooled regional covariates if the original Black Marble annual ADM2 CSV is available:
+
+```bash
+python prepare.py /path/to/ntl_adm2_annual.csv temperature_source.csv precipitation_source.csv
+```
+
+Re-run the raw Sentinel-2 sample statistics audit if the official TerraMind source archive is available:
+
+```bash
+python image_audit.py /path/to/terramind-main.zip
+```
+
+## Repository guide
+
+### Core model and dashboard
+- `train.py` — main latent-dynamics, GRU and ablation training; evaluates baselines and writes `report.json` and model checkpoints.
+- `observations.csv` — reconstruction observations used by the benchmark.
+- `regional_context.csv` — pooled regional covariates used by training.
+- `split.json` — community split for the main benchmark.
+- `latent_10.pt`, `latent_11.pt`, `latent_12.pt` — main ensemble checkpoints.
+- `gru_10.pt`, `ablation_10.pt` — comparison checkpoints.
+- `report.json` — benchmark metrics, cohort values and serialized ensemble weights used by the dashboard.
+- `template.html`, `build_html.py`, `InfraResWM.html` — dashboard source template, build script and generated self-contained dashboard.
+
+### Reproducibility and supplementary experiments
+- `chronological_audit.py`, `audit_split.json`, `chronological_audit.json`, `audit_*.pt` — separate chronological/group-disjoint audit.
+- `external_test.py`, `external_test.json`, `aux_growth.pt` — separate exploratory Nepal auxiliary growth experiment.
+- `test.py`, `smoke_tests.json`, `studio_tests.json` — browser test script and recorded test results.
+- `prepare.py` — optional regeneration of pooled covariates from original Black Marble data and NASA POWER CSVs.
+- `image_audit.py`, `image_audit.json`, `image_sample.json`, `TerraMind_acceptance.ipynb` — optional raw image-statistics and unexecuted TerraMind acceptance work.
+- `temperature_source.csv`, `precipitation_source.csv` — historical NASA POWER source files used to construct/refresh covariates.
+- `integration_diagnostics*.json` — recorded environment/checkpoint integration diagnostics.
+
+## Limitations
+
+- One disaster and a small retrospective community-level benchmark.
+- Aggregate counts and pooled covariates; no building-level, pixel-level, or physically grounded state.
+- No action-conditioned or intervention simulation.
+- No future exogenous covariates.
+- No demonstrated transfer to another disaster, region, or country.
+- Uncertainty results are exploratory and do not provide a validated guarantee.
+- External API fixture tests are not proof of live provider connectivity.
+- The 3D scene is procedural and illustrative.
+- TerraMind sample inference and learned image conditioning are not completed or part of the trained forecasting pipeline.
