@@ -1,0 +1,19 @@
+{
+  "tests": {
+    "model_year_2017_matches": true,
+    "observed_matches": true,
+    "cohort_sync": true,
+    "persistence_matches": true,
+    "playback_advances": true,
+    "seek": true,
+    "reset_camera": true,
+    "old_forecast_matches": true,
+    "no_js_errors": true,
+    "mobile_no_horizontal_overflow": true,
+    "all_checkpoint_bytes_unchanged": true,
+    "embedded_report_unchanged": true
+  },
+  "browser": "Chromium; HTML contents loaded via set_content",
+  "errors": [],
+  "limitations": "Live external APIs not reverified; 3D scene is procedural, not learned spatial reconstruction."
+}

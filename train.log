@@ -1,0 +1,64 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+{
+  "source": "Japan Reconstruction Agency, 2018; World Bank Black Marble annual ADM2 statistics; NASA POWER monthly T2M and PRECTOTCORR",
+  "scope": "one historical disaster, pooled regional covariates; retrospective community split; FY2017 outcome year absent from training and validation; FY2016 overlaps training across different groups. No final plan denominator, no future covariates.",
+  "split": {
+    "train": {
+      "windows": 112,
+      "groups": 36
+    },
+    "validation": {
+      "windows": 32,
+      "groups": 12
+    },
+    "test": {
+      "windows": 18,
+      "groups": 12
+    }
+  },
+  "metrics": {
+    "Latent ensemble": {
+      "log_mae": 0.5744162201881409,
+      "count_mae": 260.1654357910156,
+      "FY2017_log_mae": 0.6105639934539795
+    },
+    "GRU": {
+      "log_mae": 0.57732093334198,
+      "count_mae": 281.8996276855469,
+      "FY2017_log_mae": 0.6014952063560486
+    },
+    "No satellite/weather": {
+      "log_mae": 0.5758248567581177,
+      "count_mae": 263.89996337890625,
+      "FY2017_log_mae": 0.6121132969856262
+    },
+    "Persistence": {
+      "log_mae": 0.7973965406417847,
+      "count_mae": 364.5555419921875,
+      "FY2017_log_mae": 0.8657106161117554
+    },
+    "Linear counts": {
+      "log_mae": 0.6290378570556641,
+      "count_mae": 229.5834197998047,
+      "FY2017_log_mae": 0.6574718356132507
+    }
+  },
+  "epochs": [
+    35,
+    37,
+    63,
+    51,
+    38
+  ],
+  "validation_log_residual_p90": 2.62947154045105,
+  "test_point_coverage": 0.9722222089767456
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "One external country-level aggregate observation, exploratory only; Japan public housing vs Nepal IDA household programme; irregular timestamps annualized; different scale, definitions and programme enrollment/verification changes. The original geospatial ensemble is not tested here. No Nepal data fitted, no satellite covariates used. Earlier assumed counts excluded.",
+  "training_windows": 19,
+  "validation_windows": 2,
+  "observations": [
+    [
+      "2020-10-06",
+      209876
+    ],
+    [
+      "2021-09-24",
+      257207
+    ],
+    [
+      "2022-12-31",
+      313676
+    ]
+  ],
+  "input_years": 0.9664811734669432,
+  "forecast_years": 1.267650944235679,
+  "forecast_rate": 0.3641068935394287,
+  "metrics": {
+    "Auxiliary neural growth": {
+      "predicted": 408071.1945246037,
+      "absolute_error": 94395.19452460372,
+      "relative_error_percent": 30.093215459456164
+    },
+    "Persistence": {
+      "predicted": 257207,
+      "absolute_error": 56469,
+      "relative_error_percent": 18.00233361812826
+    },
+    "Linear annualized growth": {
+      "predicted": 319287.03682719544,
+      "absolute_error": 5611.036827195436,
+      "relative_error_percent": 1.7888001718956617
+    },
+    "Constant log growth": {
+      "predicted": 335833.9550980948,
+      "absolute_error": 22157.955098094826,
+      "relative_error_percent": 7.0639625276064555
+    }
+  },
+  "sources": [
+    "https://documents1.worldbank.org/curated/en/448981604237611786/pdf/Disclosable-Version-of-the-ISR-Earthquake-Housing-Reconstruction-Project-P155969-Sequence-No-11.pdf",
+    "https://documents1.worldbank.org/curated/en/269561636518091269/pdf/Disclosable-Version-of-the-ISR-Earthquake-Housing-Reconstruction-Project-P155969-Sequence-No-13.pdf",
+    "https://documents1.worldbank.org/curated/en/099050823052022936/pdf/P1559690634ae900f08b5d062bf08a958f6.pdf"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "One disaster only; group-disjoint chronological audit. All model fitting, early stopping and calibration outcomes end FY2015, test forecasts end FY2017. Prior project development has already examined this test set, so not a fresh prospective validation. No future covariates. Group exchangeability across forecast origins is not established; nominal coverage is a diagnostic, not a guarantee.",
+  "splits": {
+    "train": {
+      "groups": 24,
+      "series": 36,
+      "origin": 2013
+    },
+    "validation": {
+      "groups": 12,
+      "series": 16,
+      "origin": 2013
+    },
+    "calibration": {
+      "groups": 12,
+      "series": 20,
+      "origin": 2013
+    },
+    "test": {
+      "groups": 12,
+      "series": 18,
+      "origin": 2015
+    }
+  },
+  "metrics": {
+    "Latent ensemble": {
+      "log_mae": 0.6115038394927979,
+      "count_mae": 228.2591094970703
+    },
+    "GRU": {
+      "log_mae": 0.757785439491272,
+      "count_mae": 595.8363037109375
+    },
+    "No satellite/weather": {
+      "log_mae": 0.6023372411727905,
+      "count_mae": 247.14895629882812
+    },
+    "Linear counts": {
+      "log_mae": 0.6290378170743275,
+      "count_mae": 229.58341407775865
+    },
+    "Persistence": {
+      "log_mae": 0.7973966598510742,
+      "count_mae": 364.5555725097656
+    }
+  },
+  "calibration": {
+    "nominal": 0.9,
+    "group_scores": 12,
+    "rank": 12,
+    "radius_log": 4.519061088562012,
+    "test_point_coverage": 1.0,
+    "test_group_coverage": 1.0,
+    "covered_test_groups": 12,
+    "test_groups": 12,
+    "median_unit_width": 39712.90625
+  },
+  "paired_bootstrap": {
+    "comparison": "latent minus no satellite/weather log absolute error",
+    "estimate": 0.009166691452264786,
+    "percentile_95": [
+      -0.07114865444600582,
+      0.09316408373415472
+    ],
+    "replicates": 3000
+  },
+  "epochs": [
+    43,
+    136,
+    55,
+    128,
+    46
+  ]
+}

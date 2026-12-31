@@ -1,0 +1,19 @@
+{
+  "checkpoint_expected_bytes": 211873402,
+  "checkpoint_mounted_bytes": 190578688,
+  "checkpoint_zip_valid": false,
+  "missing_modules": [
+    "timm",
+    "torchgeo",
+    "rioxarray",
+    "albumentations",
+    "onnx",
+    "onnxruntime"
+  ],
+  "dns": {
+    "huggingface.co": "[Errno -3] Temporary failure in name resolution",
+    "power.larc.nasa.gov": "[Errno -3] Temporary failure in name resolution",
+    "www.fema.gov": "[Errno -3] Temporary failure in name resolution",
+    "gibs.earthdata.nasa.gov": "[Errno -3] Temporary failure in name resolution"
+  }
+}

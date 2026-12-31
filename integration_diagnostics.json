@@ -1,0 +1,24 @@
+{
+  "checkpoint_bytes": 182190080,
+  "expected_bytes_from_previous_upload_metadata": 211873402,
+  "zip_integrity": false,
+  "terratorch_archive_valid": true,
+  "missing_dependencies": [
+    "timm",
+    "rioxarray",
+    "albumentations",
+    "torchgeo",
+    "segmentation_models_pytorch",
+    "diffusers",
+    "onnx"
+  ],
+  "network": {
+    "power.larc.nasa.gov": "[Errno -3] Temporary failure in name resolution",
+    "www.fema.gov": "[Errno -3] Temporary failure in name resolution",
+    "gibs.earthdata.nasa.gov": "[Errno -3] Temporary failure in name resolution",
+    "huggingface.co": "[Errno -3] Temporary failure in name resolution",
+    "pypi.org": "[Errno -3] Temporary failure in name resolution"
+  },
+  "precipitation_rows": 735,
+  "precipitation_monthly_values": 8820
+}

@@ -1,0 +1,11 @@
+**InfraRecWM — Conditional Latent-State World Model for Infrastructure Resilience (Recovery)**
+
+- Developed a conditional latent-state world model integrating satellite-derived geospatial observations, meteorological data and historical infrastructure reconstruction records to learn post-disaster recovery dynamics and forecast future reconstruction states.
+- Implemented recurrent latent dynamics, multi-step forecasting, deep ensembles, uncertainty estimation, chronological validation, benchmark comparisons and ablation studies using PyTorch.
+- Designed an interactive browser-based 3D infrastructure simulation platform featuring neural-network inference, animated world-state transitions, temporal playback and public data API integrations.
+
+**Tech Stack:** Python, PyTorch, NumPy, Pandas, JavaScript, HTML5 Canvas, NASA Black Marble, NASA POWER and REST APIs.
+
+**InfraRecWM — Conditional Latent-State World Model for Infrastructure Resilience (Recovery)**
+
+Developed a conditional latent-state world model integrating satellite-derived geospatial observations, meteorological data and historical infrastructure reconstruction records to learn post-disaster recovery dynamics, forecast future reconstruction states and visualize their temporal evolution through an interactive browser-based 3D simulation platform.

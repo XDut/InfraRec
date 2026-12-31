@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InfraResWM | Research release</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f5;color:#182c3b;font:15px system-ui,sans-serif}header{background:#102b3b;color:white;padding:26px max(24px,calc((100vw - 1120px)/2))}header h1{margin:0;font-size:32px;letter-spacing:-1px}header p{margin:6px 0;color:#c3d7de}main{max-width:1120px;margin:auto;padding:22px}section{background:white;padding:22px;border:1px solid #dbe3e8;border-radius:12px;margin:0 0 16px}h2{font-size:20px;margin:0 0 12px}p{line-height:1.55}small,.muted{color:#516674}.tag{display:inline-block;background:#e5f2ed;color:#155b47;padding:6px 11px;border-radius:5px;font-size:12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.kpi{background:#f3f6f8;padding:16px;border-radius:8px}.kpi b{font-size:26px;display:block;margin-top:6px}button,select{font:inherit;border-radius:6px;border:1px solid #8ba5ad;padding:9px 13px;background:white;color:#163747}button{background:#17685e;color:white;border:0;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;border-bottom:1px solid #e4eaed;padding:9px}th{color:#536975;font-size:12px;text-transform:uppercase}svg{width:100%;height:auto;max-height:350px}.warning{border-left:4px solid #b68a34;background:#fff8e9;padding:12px}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}a{color:#17685e}footer{padding:0 0 20px;color:#546775}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style><style>
+:root{color-scheme:dark;--bg:#08121b;--panel:#101e2a;--edge:#283c4a;--text:#e1edf3;--muted:#a8bbc9;--accent:#68dfc1}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:14px}header{padding:35px max(24px,calc((100vw - 1240px)/2));background:radial-gradient(ellipse at 84% 15%,#214b4b 0,transparent 53%),#101f2b;border-bottom:1px solid var(--edge)}header h1{font-size:clamp(34px,5vw,54px);letter-spacing:-2px;font-weight:780}header p{font-size:15px;max-width:850px;line-height:1.5}.tag{background:#203e3b;color:#8ee6c8;letter-spacing:1.5px;font-size:10px}nav{position:sticky;top:0;z-index:4;display:flex;gap:7px;overflow-x:auto;white-space:nowrap;background:#0c1924ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);padding:11px max(24px,calc((100vw - 1240px)/2))}nav a{color:var(--muted);font-weight:650;font-size:12px;text-decoration:none;padding:8px 12px;border-radius:6px}nav a:hover{background:#203447;color:var(--accent)}main{max-width:1280px;padding:24px}section{background:var(--panel);border:1px solid var(--edge);border-radius:15px;padding:25px;margin-bottom:20px;scroll-margin-top:70px;box-shadow:0 10px 30px #0002}h2{font-size:20px;letter-spacing:-.4px;color:#f0f7fb}p{color:var(--muted)}small,.muted{color:var(--muted)}.grid{gap:14px}.kpi,.mini{background:#0c1823;border:1px solid var(--edge);border-radius:10px;padding:18px;color:var(--muted)}.kpi b{color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.8px;font-size:32px}.contextcharts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}.mini strong{display:block;color:var(--text);font-size:22px;margin:5px 0}.mini strong span{font-size:11px;color:var(--muted)}button,select,input{font:inherit}button{background:#62d7b8;color:#09241e;font-weight:750;padding:10px 14px;border-radius:7px}button:hover{background:#a0f2dc}select,input[type=file]{background:#0b1924;color:var(--text);border:1px solid #3d5667;border-radius:7px;padding:9px}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #90f2d1;outline-offset:3px}th{color:#91b2c3;letter-spacing:.5px}td,th{border-bottom:1px solid var(--edge);padding:12px 8px}td{font-variant-numeric:tabular-nums}tr:hover td{background:#152836}.warning{background:#30281c;border-color:#e2b15c;color:#f1d8ac;border-radius:5px;padding:14px}a{color:#7cdbcf}pre{background:#091621;border:1px solid var(--edge);padding:15px;border-radius:8px;color:#c5d9e6;max-height:270px;overflow:auto}#chart{background:#0b1721;border:1px solid var(--edge);border-radius:10px;margin-top:16px;max-height:430px}footer{color:var(--muted)}@media(max-width:650px){main{padding:12px}section{padding:15px;overflow-x:auto}header{padding:24px}nav{padding:8px}table{min-width:470px}.kpi b{font-size:25px}}
+</style>
+<style>
+:root{--bg:#080f19;--panel:#0e1a28;--edge:#253747;--text:#e9f1fa;--muted:#9ab0c2;--accent:#6ce5cb}
+body{background:radial-gradient(ellipse at 78% 0%,#132c38 0,transparent 45%),var(--bg);font-family:system-ui,sans-serif}
+header{padding:18px 32px;background:#0a1420;border-bottom:1px solid #263a4c;display:flex;align-items:center;justify-content:space-between;gap:18px}
+header h1{font-size:25px;letter-spacing:-1px;margin:0}header p{font-size:12px;margin:4px 0 0;color:#a3b6c8}
+.brandmark{width:42px;height:42px;border:1px solid #487b83;border-radius:12px;display:grid;place-items:center;background:#163338;color:#7eecd0;font-size:24px}
+.brandline{display:flex;align-items:center;gap:12px}.headstatus{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9bc5bb;white-space:nowrap}
+nav{padding:9px 24px;justify-content:center;gap:4px}main{max-width:1540px;padding:20px 28px}
+section{background:#101d2b;border-radius:14px;box-shadow:0 8px 26px #0002}
+#studio{padding:0;overflow:hidden;border-color:#30495a}
+.studiohead{padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--edge)}
+.eyebrow{font-size:10px;font-weight:750;color:#78d9c5;letter-spacing:1.8px;text-transform:uppercase}
+.studiohead h2{font-size:25px;margin:5px 0 0;letter-spacing:-.7px}.subtle{font-size:12px;color:#a4b8c8}
+.studiogrid{display:grid;grid-template-columns:minmax(0,1fr) 310px}
+.stage{position:relative;min-width:0;background:#08131f;overflow:hidden}
+.stage{min-height:510px}#cityCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}#cityCanvas:active{cursor:grabbing}#cityCanvas:focus-visible{outline:2px solid #6ce5cb;outline-offset:-3px}
+.stageTop{position:absolute;left:18px;top:18px;pointer-events:none}.stageTop .chip{display:inline-block;background:#102231db;border:1px solid #395368;border-radius:5px;padding:5px 8px;color:#bad0df;font-size:10px;letter-spacing:.8px;font-weight:700}.stageTop strong{display:block;font-size:25px;letter-spacing:-.8px;margin-top:9px}.stageTop small{font-size:11px}
+.camtools{position:absolute;right:14px;top:14px;display:flex;gap:5px}.camtools button,.ghost{border:1px solid #3b5265;background:#102233;color:#cce1ee;padding:7px 11px;font-size:12px;border-radius:7px}.camtools button:hover,.ghost:hover{background:#244358;color:#fff}
+.legend3d{position:absolute;left:18px;bottom:14px;display:flex;flex-wrap:wrap;gap:12px;font-size:10px;color:#adc5d3;pointer-events:none}.legend3d span{display:flex;align-items:center;gap:6px}.sw{display:inline-block;width:9px;height:9px;border-radius:2px}
+.inspector{padding:18px;background:#101e2c;border-left:1px solid var(--edge);display:flex;flex-direction:column;gap:15px}
+.inspector h3{font-size:13px;margin:0;color:#f0f7fb}.inspector label{font-size:11px;color:#9db3c3;display:block;margin:0 0 6px}.inspector select{width:100%;font-size:12px}
+.bigcount{font-size:40px;line-height:1.1;font-weight:750;letter-spacing:-1.7px;color:#78e7d1;font-variant-numeric:tabular-nums}.metriccaption{font-size:11px;color:#b1c5d4;margin-top:4px}
+.bartrack{height:6px;background:#263747;border-radius:4px;overflow:hidden;margin:10px 0 6px}.bartrack i{display:block;height:100%;background:linear-gradient(90deg,#378eae,#77e8c6);width:0}
+.minirow{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#9db3c3}.minirow b{color:#e6f2fa;font-variant-numeric:tabular-nums}
+.sparkline{height:76px;width:100%;display:block;background:#0a1622;border-radius:8px}
+.inspector .explain{font-size:11px;line-height:1.5;color:#9eb1c0;border-top:1px solid var(--edge);padding-top:12px;margin:0}
+.timeline{padding:15px 20px 17px;border-top:1px solid var(--edge);display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#0e1b29}.play{min-width:105px;font-weight:750}.timeline input[type=range]{width:100%;accent-color:#71e4cb;cursor:pointer}.years{display:flex;justify-content:space-between;font-size:11px;color:#9fb5c5;margin-top:2px}.years span{cursor:pointer;padding:2px 0}.years span.active{color:#74e8ce;font-weight:750}.timeline select{font-size:12px}
+#forecast{margin-top:22px}#chart{max-height:390px}
+.studiofoot{padding:10px 20px;color:#9fb4c5;font-size:11px;border-top:1px solid var(--edge);background:#0b1723}
+@media(max-width:950px){.studiogrid{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr}.inspector .explain{grid-column:1/-1}.stage{min-height:450px}main{padding:14px}nav{justify-content:flex-start}header{padding:14px}.headstatus{display:none}}
+@media(max-width:550px){.studiohead{padding:12px;align-items:flex-start;flex-direction:column}.inspector{grid-template-columns:1fr}.timeline{grid-template-columns:1fr;gap:8px}.timeline .play{justify-self:start}.stage{min-height:360px}.legend3d{bottom:8px;font-size:9px}.stageTop{left:10px;top:10px}.camtools{right:8px;top:8px}.stageTop strong{font-size:21px}}
+</style>
+
+<header><div class="brandline"><div class="brandmark" aria-hidden="true">▧</div><div><h1>InfraResWM</h1><p>Infrastructure Resilience World Model</p></div></div></header>
+<nav aria-label="Dashboard sections"><a href="#studio">World studio</a><a href="#forecast">Forecast</a><a href="#evaluation">Evaluation</a><a href="#chrono">Uncertainty audit</a><a href="#data">Data context</a><a href="#connections">API workspace</a><a href="#satellite">Satellite audit</a><a href="#external">External test</a></nav><main>
+<section id="studio" aria-labelledby="studioTitle">
+  <div class="studiohead"><div><div class="eyebrow">01 / Interactive world state</div><h2 id="studioTitle">Reconstruction simulator</h2></div><div class="subtle">2011 Great East Japan Earthquake · FY2014–2017</div></div>
+  <div class="studiogrid">
+    <div class="stage">
+      <canvas id="cityCanvas" tabindex="0" role="img" aria-label="Illustrative 3D city blocks that grow with aggregate reconstruction counts. Drag or use arrow keys to rotate."></canvas>
+      <div class="stageTop"><span class="chip">ILLUSTRATIVE 3D SCENE</span><strong id="sceneYear">FY2014</strong><small id="scenePhase">Observed history</small></div>
+      <div class="camtools"><button id="orbit" aria-pressed="true" title="Toggle camera rotation">Orbit on</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="camReset" title="Reset camera">Reset</button></div>
+      <div class="legend3d"><span><i class="sw" style="background:#62d7be"></i>Illustrative completed share</span><span><i class="sw" style="background:#526778"></i>Remaining visual capacity</span><span>Drag to orbit · Scroll to zoom</span></div>
+    </div>
+    <aside class="inspector">
+      <div><div class="eyebrow">State monitor</div><h3 style="margin-top:6px">Aggregate reconstructed units</h3></div>
+      <div><div class="bigcount" id="worldCount">—</div><div class="metriccaption" id="worldSource">Historical observation</div><div class="bartrack"><i id="worldBar"></i></div><div class="minirow"><span>Visual scale only</span><b id="worldShare">—</b></div></div>
+      <div><label for="worldCohort">Reconstruction category</label><select id="worldCohort"><option value="all">All categories</option><option value="housing">Public housing</option><option value="land">Residential land</option></select></div>
+      <div><label for="worldSeries">Trajectory</label><select id="worldSeries"><option value="model">Latent model forecast</option><option value="observed">Historical observed</option><option value="persistence">Persistence baseline</option></select></div>
+      <div><svg id="worldSpark" class="sparkline" viewBox="0 0 270 76" role="img" aria-label="Selected trajectory"></svg></div>
+      <div><div class="minirow"><span>Observed reference</span><b id="worldObserved">—</b></div><div class="minirow" style="margin-top:6px"><span>Model prediction</span><b id="worldPredicted">—</b></div></div>
+      <p class="explain">The city is a procedural illustration of aggregate counts, not a map of actual buildings, a structural assessment, or a learned 3D reconstruction. Values between annual points are interpolated for playback.</p>
+    </aside>
+  </div>
+  <div class="timeline"><button class="play" id="worldPlay" aria-pressed="false">▶ Play</button><div><label for="worldTime" class="subtle" id="timelineLabel">Recovery timeline</label><input id="worldTime" type="range" min="0" max="300" step="1" value="0"><div class="years" id="worldYears"><span data-t="0">FY2014</span><span data-t="100">FY2015</span><span data-t="200">FY2016</span><span data-t="300">FY2017</span></div></div><select id="worldSpeed" aria-label="Playback speed"><option value="0.5">0.5× speed</option><option value="1" selected>1× speed</option><option value="2">2× speed</option></select></div>
+  <div class="studiofoot" id="studioNote">Historical benchmark · Neural forecast calculated locally · No live satellite feed or building-level inference.</div>
+</section>
+<section id="forecast"><h2>Historical recovery benchmark</h2><p>Great East Japan Earthquake, 2011. Aggregate held-out reconstruction cohorts; two-year recurrent forecasts from FY2014–2015 observations. No future plan totals or future weather inputs.</p><div class="tools"><label for="cohort">Cohort</label><select id="cohort"><option value="all">All reconstruction categories</option><option value="housing">Public housing</option><option value="land">Residential land</option></select><button id="run">Run trained models</button><button id="export">Export aggregate CSV</button></div><p id="forecastMode" class="muted" aria-live="polite">Fixed historical benchmark · uploaded observations</p><div class="grid" style="margin-top:16px"><div class="kpi">Series in cohort<b id="n">—</b></div><div class="kpi">FY2017 predicted units<b id="pred">—</b></div><div class="kpi">FY2017 observed units<b id="actual">—</b></div></div><svg id="chart" viewBox="0 0 720 300" role="img" aria-label="Aggregate observed and predicted cumulative reconstruction"></svg><small>Blue: historical and observed · Mint: latent ensemble · Grey: persistence. Counts are summed across anonymized held-out series; housing and residential land are different categories, not necessarily distinct households.</small></section>
+<section id="evaluation"><h2>Model evaluation</h2><div class="grid"><div class="kpi">Log-count MAE<b id="mae">—</b></div><div class="kpi">Held-out series<b>18</b></div><div class="kpi">Training windows<b>112</b></div></div><table id="metrics"><thead><tr><th>Model</th><th>Log MAE</th><th>Unit MAE</th><th>FY2017 log MAE</th></tr></thead><tbody></tbody></table><p class="warning">The full model marginally improves log MAE compared with the ablation; linear counts still has lower absolute unit MAE. The evidence is not sufficient to establish a robust geospatial benefit. Validation residual intervals are exploratory, not a guaranteed uncertainty bound.</p></section>
+<section id="chrono"><h2>Chronological validation &amp; uncertainty audit</h2><p>Separate retrained research experiment. Fitting, model selection and calibration outcomes end in FY2015; the test predicts FY2016–2017. The forecast tab retains the v4.0 benchmark, not these audit weights.</p><div class="grid"><div class="kpi">Log-count MAE<b>0.6115</b></div><div class="kpi">Test group coverage<b>12 / 12</b></div><div class="kpi">Median interval width<b>39,713</b></div></div><table><thead><tr><th>Model</th><th>Log MAE</th><th>Unit MAE</th></tr></thead><tbody><tr><td>Latent ensemble</td><td>0.6115</td><td>228.26</td></tr><tr><td>GRU</td><td>0.7578</td><td>595.84</td></tr><tr><td>No satellite/weather</td><td>0.6023</td><td>247.15</td></tr><tr><td>Linear counts</td><td>0.6290</td><td>229.58</td></tr><tr><td>Persistence</td><td>0.7974</td><td>364.56</td></tr></tbody></table><p class="warning">All 12 test communities are covered, but intervals are too wide for confident practical forecasts. The paired community bootstrap interval for the geospatial model minus the ablation includes zero (−0.071 to +0.093 log units). No reliable accuracy gain or cross-disaster generalization established. This previously examined test set is not fresh independent evidence.</p><p>TerraMind inference remains unverified. Live API tests remain blocked in the development environment. This release is a research prototype.</p></section><section id="data"><h2>Data provenance</h2><table id="context"><thead><tr><th>Year</th><th>Nighttime light mean</th><th>Good quality fraction</th><th>Temperature °C</th><th>Precipitation mm/day</th></tr></thead><tbody></tbody></table><div class="contextcharts" id="contextcharts"></div><p>World Bank Black Marble: unweighted mean across 223 administrative units in three affected prefectures. NASA POWER: broad regional grid mean including water cells. Historical context is shared across cohorts and is not a location-specific measurement. Temperature and corrected precipitation; historical annual means only.</p></section>
+<section id="connections"><h2>Connected data services</h2><p>Requests run in your browser; internet and provider CORS permissions are required. The benchmark uses uploaded historical data. A validated historical NASA POWER response can refresh the corresponding model input for a separate inference comparison; this does not retrain or change benchmark metrics. No external data is sent from your local files.</p><div class="tools"><button id="fetch">NASA POWER temperature</button><button id="rain">NASA POWER precipitation</button><button id="fema">OpenFEMA record count</button><button id="gibs">NASA GIBS capabilities</button></div><p><a href="https://power.larc.nasa.gov/" target="_blank" rel="noopener">NASA POWER</a> · <a href="https://www.fema.gov/about/openfema" target="_blank" rel="noopener">OpenFEMA</a> · <a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noopener">NASA GIBS</a> · <a href="https://appeears.earthdatacloud.nasa.gov/" target="_blank" rel="noopener">AppEEARS (account required, portal only)</a></p><pre id="api" aria-live="polite">No live request made.</pre><div class="tools"><label>Import matching NASA POWER CSV <input id="weatherfile" type="file" accept=".csv,text/csv"></label><button id="resetWeather">Reset weather inputs</button></div><p class="muted" id="refreshStatus">Forecast uses fixed historical benchmark inputs.</p></section>
+<section id="satellite"><h2>Raw satellite sample audit</h2><p>Five official Sentinel-2 L2A example images, 12 bands each. The local browser computes whole-image statistics from real sample pixel values. Spatial order is intentionally removed; this is an image-data handling test, not TerraMind inference or a damage estimator.</p><button id="vision">Calculate sample band statistics</button><pre id="visionstatus" aria-live="polite">Ready.</pre><table id="bandtable"><thead><tr><th>Band index</th><th>Raw mean</th><th>Raw standard deviation</th></tr></thead><tbody></tbody></table><p class="warning">TerraMind is not executable in this release: the mounted checkpoint is incomplete and TerraTorch source is available, but its runtime dependencies are missing. Sample features are not matched to the historical reconstruction observations and do not feed the recovery model.</p></section>
+<section id="external"><h2>Independent-disaster stress test — Nepal</h2><p>World Bank project P155969, documented IDA-supported housing completions. An auxiliary neural growth model was trained only on Japanese public-housing windows (19 training, 2 validation). Nepal was held out. Two dated observations were used to forecast a third; intervals are annualized. This tests the auxiliary model, not the main geospatial ensemble.</p><table><thead><tr><th>Date</th><th>Observed cumulative households</th></tr></thead><tbody id="nepalobs"></tbody></table><table><thead><tr><th>Method</th><th>Predicted households</th><th>Absolute percentage error</th></tr></thead><tbody id="nepalmetrics"></tbody></table><p class="warning">The neural model performed worse than simple linear growth. A single out-of-domain aggregate observation, differing programme definitions and administrative reporting changes cannot establish transferability. This is a failed generalization stress test, not validation of the full system.</p><p id="nepalsources"></p></section>
+<section><h2>Release limitations</h2><p>One-earthquake retrospective geospatial benchmark; no independently validated operational forecast. No TerraMind neural inference, no image-conditioned recovery training, no validated cross-disaster forecast. Live API connectivity is unverified. The independent-disaster auxiliary experiment remains unsatisfactory. The model remains scoped to aggregate civilian housing and land reconstruction.</p></section><footer>InfraResWM · Research prototype · Sources and reproducibility included in the project archive.</footer></main>
+<script>const D=__DATA__, CT=__CONTEXT__, EX=__EXTERNAL__, IM=__IMAGE__, AU=__AUDIT__; const refreshed={};
+const $=id=>document.getElementById(id), fmt=v=>Math.round(v).toLocaleString();
+const lin=(x,w,b)=>w.map((r,i)=>r.reduce((s,v,j)=>s+v*x[j],b[i]));
+function model(x,m){let z=lin(x,m['enc.weight'],m['enc.bias']).map(Math.tanh),p=x[1]*10,out=[];for(let k=0;k<2;k++){let d=lin([...z,p/10,(k+1)/2],m['dyn.weight'],m['dyn.bias']);z=z.map((v,i)=>Math.tanh(v+d[i]));let a=lin(z,m['head.weight'],m['head.bias'])[0];p+=Math.max(a,0)+Math.log1p(Math.exp(-Math.abs(a)));out.push(p)}return out}
+function predict(c){let sums=[0,0];for(let orig of c.inputs){let x=[...orig]; for(let [year,offset] of [[2014,4],[2015,8]]){if(refreshed.T2M)x[offset+2]=refreshed.T2M[year]/20;if(refreshed.PRECTOTCORR)x[offset+3]=refreshed.PRECTOTCORR[year]/5;}let q=D.weights.map(m=>model(x,m));for(let i=0;i<2;i++)sums[i]+=Math.expm1(q.reduce((a,v)=>a+v[i],0)/q.length)}return sums}
+let current;
+function run(){$('forecastMode').textContent=Object.keys(refreshed).length?'Refreshed historical inference · '+Object.keys(refreshed).join(', '):'Fixed historical benchmark · uploaded observations';let c=D.cohorts[$('cohort').value],p=predict(c);current={c,p};$('n').textContent=c.count;$('pred').textContent=fmt(p[1]);$('actual').textContent=fmt(c.actual[1]);let a=[...c.history,...c.actual],b=[...c.history,...p],d=[...c.history,...c.persistence],top=Math.max(...a,...b,...d)*1.15||1,xy=(v,i)=>`${65+i*200},${245-v/top*210}`;let s='';for(let k=0;k<=4;k++){let y=245-k*52.5;s+=`<line x1="65" x2="665" y1="${y}" y2="${y}" stroke="#29404f"/><text x="55" y="${y+4}" text-anchor="end" font-size="11" fill="#a8bbc9">${fmt(top*k/4)}</text>`}for(let i=0;i<4;i++)s+=`<text x="${65+i*200}" y="269" text-anchor="middle" fill="#a8bbc9" font-size="12">FY${2014+i}</text>`;for(let [q,col,dash] of [[d,'#8998a1','6 5'],[a,'#8fb8ff',''],[b,'#66e4be','']]){s+=`<polyline fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="${dash}" points="${q.map(xy).join(' ')}"/>`;q.forEach((v,i)=>{s+=`<circle cx="${65+i*200}" cy="${245-v/top*210}" r="4" fill="${col}"/>`})}$('chart').innerHTML=s;return p}
+$('mae').textContent=D.metrics['Latent ensemble'].log_mae.toFixed(4);$('metrics').querySelector('tbody').innerHTML=Object.entries(D.metrics).map(([n,v])=>`<tr><td>${n}</td><td>${v.log_mae.toFixed(4)}</td><td>${v.count_mae.toFixed(2)}</td><td>${v.FY2017_log_mae.toFixed(4)}</td></tr>`).join('');
+$('context').querySelector('tbody').innerHTML=CT.map(v=>`<tr><td>${v.year}</td><td>${v.ntl_mean.toFixed(4)}</td><td>${v.quality.toFixed(4)}</td><td>${v.temperature_c.toFixed(2)}</td><td>${v.precip_mm_day.toFixed(3)}</td></tr>`).join('');
+$('run').onclick=run;$('cohort').onchange=run;$('export').onclick=()=>{let {c,p}=current;let csv='fiscal_year,observed,predicted,input_mode\n2016,'+Math.round(c.actual[0])+','+Math.round(p[0])+','+(Object.keys(refreshed).length?'refreshed':'benchmark')+'\n2017,'+Math.round(c.actual[1])+','+Math.round(p[1])+','+(Object.keys(refreshed).length?'refreshed':'benchmark')+'\n';let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='infrareswm_aggregate.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const expectedGrid=new Set(["35.000,138.125", "35.000,138.750", "35.000,139.375", "35.000,140.000", "35.000,140.625", "35.000,141.250", "35.000,141.875", "35.500,138.125", "35.500,138.750", "35.500,139.375", "35.500,140.000", "35.500,140.625", "35.500,141.250", "35.500,141.875", "36.000,138.125", "36.000,138.750", "36.000,139.375", "36.000,140.000", "36.000,140.625", "36.000,141.250", "36.000,141.875", "36.500,138.125", "36.500,138.750", "36.500,139.375", "36.500,140.000", "36.500,140.625", "36.500,141.250", "36.500,141.875", "37.000,138.125", "37.000,138.750", "37.000,139.375", "37.000,140.000", "37.000,140.625", "37.000,141.250", "37.000,141.875", "37.500,138.125", "37.500,138.750", "37.500,139.375", "37.500,140.000", "37.500,140.625", "37.500,141.250", "37.500,141.875", "38.000,138.125", "38.000,138.750", "38.000,139.375", "38.000,140.000", "38.000,140.625", "38.000,141.250", "38.000,141.875", "38.500,138.125", "38.500,138.750", "38.500,139.375", "38.500,140.000", "38.500,140.625", "38.500,141.250", "38.500,141.875", "39.000,138.125", "39.000,138.750", "39.000,139.375", "39.000,140.000", "39.000,140.625", "39.000,141.250", "39.000,141.875", "39.500,138.125", "39.500,138.750", "39.500,139.375", "39.500,140.000", "39.500,140.625", "39.500,141.250", "39.500,141.875", "40.000,138.125", "40.000,138.750", "40.000,139.375", "40.000,140.000", "40.000,140.625", "40.000,141.250", "40.000,141.875", "40.500,138.125", "40.500,138.750", "40.500,139.375", "40.500,140.000", "40.500,140.625", "40.500,141.250", "40.500,141.875", "41.000,138.125", "41.000,138.750", "41.000,139.375", "41.000,140.000", "41.000,140.625", "41.000,141.250", "41.000,141.875", "41.500,138.125", "41.500,138.750", "41.500,139.375", "41.500,140.000", "41.500,140.625", "41.500,141.250", "41.500,141.875", "42.000,138.125", "42.000,138.750", "42.000,139.375", "42.000,140.000", "42.000,140.625", "42.000,141.250", "42.000,141.875"]);
+function weatherCSV(s,expected){
+ const lines=s.trim().split(/\r?\n/),i=lines.findIndex(l=>l.startsWith('PARAMETER,'));
+ if(i<0)throw Error('Missing CSV header');
+ const h=lines[i].split(','), idx=k=>h.indexOf(k);
+ if(['PARAMETER','YEAR','LAT','LON','ANN'].some(k=>idx(k)<0))throw Error('Required columns missing');
+ let groups={2014:new Map(),2015:new Map()},parameter=expected;
+ for(let l of lines.slice(i+1)){if(!l.trim())continue;let a=l.split(',');const k=a[idx('PARAMETER')];
+ if(!parameter)parameter=k;if(k!==parameter||!['T2M','PRECTOTCORR'].includes(k))throw Error('Unexpected parameter');
+ let y=Number(a[idx('YEAR')]);if(!(y in groups))continue;
+ const lat=Number(a[idx('LAT')]),lon=Number(a[idx('LON')]),key=lat.toFixed(3)+','+lon.toFixed(3),raw=a[idx('ANN')],v=Number(raw);
+ if(!expectedGrid.has(key)||groups[y].has(key)||!raw?.trim()||!Number.isFinite(v)||v===-999||(k==='PRECTOTCORR'&&v<0))throw Error('Invalid or duplicated historical grid value');
+ groups[y].set(key,v);}
+ let result={};for(let y of [2014,2015]){if(groups[y].size!==expectedGrid.size)throw Error('Incomplete matching historical grid for '+y);result[y]=[...groups[y].values()].reduce((a,b)=>a+b,0)/groups[y].size;}
+ refreshed[parameter]=result; $('refreshStatus').textContent='Refreshed inference (not benchmark): '+Object.keys(refreshed).join(', ')+' · complete historical grid, FY2014–2015.';
+ run();return parameter;
+}
+$('weatherfile').onchange=async e=>{try{let f=e.target.files[0];if(f){let k=weatherCSV(await f.text());$('api').textContent='Imported and applied '+k+' historical observations.'}}catch(e){$('api').textContent='Import rejected: '+e.message}finally{e.target.value=''}};
+$('resetWeather').onclick=()=>{Object.keys(refreshed).forEach(k=>delete refreshed[k]);$('refreshStatus').textContent='Forecast uses fixed historical benchmark inputs.';run()};
+async function request(kind){let a=$('api');a.textContent='Requesting '+kind+'…';try{
+let url,check;
+if(kind==='temperature'||kind==='precipitation'){
+const parameter=kind==='temperature'?'T2M':'PRECTOTCORR';
+url='https://power.larc.nasa.gov/api/temporal/monthly/regional?latitude-min=35&latitude-max=42&longitude-min=138&longitude-max=142&parameters='+parameter+'&community=AG&start=2012&end=2018&format=CSV';
+check=async q=>{const s=await q.text();if(!s.includes('PARAMETER')||!s.includes(parameter))throw Error('Unexpected CSV');weatherCSV(s,parameter);return 'Received and applied validated historical '+parameter+' observations.'};
+}else if(kind==='fema'){
+url='https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$top=1&$count=true';
+check=async q=>{const j=await q.json();const n=j.metadata?.count??j['@odata.count'];if(!Number.isFinite(Number(n)))throw Error('Count absent in provider response');return 'US disaster-declaration records: '+n+' (administrative records, not recovery targets).'};
+}else{
+url='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0';
+check=async q=>{const s=await q.text();const doc=new DOMParser().parseFromString(s,'application/xml');if(doc.querySelector('parsererror')||!doc.documentElement.localName.includes('Capabilities'))throw Error('Invalid capabilities XML');return 'WMS capabilities received; '+doc.getElementsByTagName('Layer').length+' layer entries. Metadata only.'};
+}
+const q=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!q.ok)throw Error('HTTP '+q.status);a.textContent=await check(q);
+}catch(e){a.textContent='Live request unavailable: '+e.message+'. Uploaded historical data remains available.'}}
+$('fetch').onclick=()=>request('temperature');$('rain').onclick=()=>request('precipitation');$('fema').onclick=()=>request('fema');$('gibs').onclick=()=>request('gibs');
+$('vision').onclick=()=>{try{const raw=atob(IM.raw),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),v=new DataView(bytes.buffer);if(bytes.length!==IM.bands*IM.pixels*2)throw Error('Invalid sample size');let stats=[];for(let b=0;b<IM.bands;b++){let s=0,s2=0;for(let i=0;i<IM.pixels;i++){const x=v.getInt16(2*(b*IM.pixels+i),true);s+=x;s2+=x*x;}const mean=s/IM.pixels;stats.push({mean,sd:Math.sqrt(Math.max(0,s2/IM.pixels-mean*mean))});}
+$('bandtable').querySelector('tbody').innerHTML=stats.map((x,i)=>`<tr><td>${i+1}</td><td>${x.mean.toFixed(3)}</td><td>${x.sd.toFixed(3)}</td></tr>`).join('');
+const err=Math.max(...stats.flatMap((x,i)=>[Math.abs(x.mean-AU.samples[0].means[i]),Math.abs(x.sd-AU.samples[0].std[i])]));$('visionstatus').textContent=`Processed ${IM.bands*IM.pixels} raw values. Maximum discrepancy versus Python reference: ${err.toExponential(2)}.`;return err;
+}catch(e){$('visionstatus').textContent=e.message;return null;}};
+$('nepalobs').innerHTML=EX.observations.map(([d,n])=>`<tr><td>${d}</td><td>${fmt(n)}</td></tr>`).join('');
+$('nepalmetrics').innerHTML=Object.entries(EX.metrics).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v.predicted)}</td><td>${v.relative_error_percent.toFixed(2)}%</td></tr>`).join('');
+EX.sources.forEach((u,i)=>{let a=document.createElement('a');a.href=u;a.textContent='World Bank report '+(i+1);a.target='_blank';a.rel='noopener';$('nepalsources').append(a,document.createTextNode(' · '))});
+
+function contextCharts(){const cfg=[['Nighttime light','ntl_mean','mean radiance','#5de0bd'],['Temperature','temperature_c','°C','#f4b46a'],['Precipitation','precip_mm_day','mm/day','#75b7ff']];$('contextcharts').innerHTML=cfg.map(([name,key,unit,col])=>{const vs=CT.map(x=>x[key]),lo=Math.min(...vs),hi=Math.max(...vs),xs=i=>30+i*44,ys=v=>76-(v-lo)/(hi-lo||1)*48;return `<article class="mini"><small>${name}</small><strong>${vs.at(-1).toFixed(2)} <span>${unit}</span></strong><svg viewBox="0 0 280 104" aria-label="${name} trend"><path d="M30 76 H250" stroke="#33485a"/><polyline fill="none" stroke="${col}" stroke-width="2.5" points="${vs.map((v,i)=>xs(i)+','+ys(v)).join(' ')}"/>${vs.map((v,i)=>`<circle cx="${xs(i)}" cy="${ys(v)}" r="3" fill="${col}"><title>${CT[i].year}: ${v.toFixed(3)}</title></circle>`).join('')}<text x="30" y="96" fill="#a9bdcb" font-size="10">2012</text><text x="250" y="96" text-anchor="end" fill="#a9bdcb" font-size="10">2017</text></svg><small>Local min–max scale</small></article>`}).join('')}contextCharts();
+
+run();
+</script>
+<script>
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id), canvas=by('cityCanvas'), g=canvas.getContext('2d');
+let W=800,H=510,dpr=1,yaw=-0.62,pitch=.66,zoom=1,orbit=!matchMedia('(prefers-reduced-motion: reduce)').matches,playing=false,position=0,drag=null,last=0,share=0,displayShare=0,lastUI=-1,series='model';
+let seed=173;const rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+const sites=[];
+for(let ix=0;ix<8;ix++)for(let iz=0;iz<8;iz++){
+ const x=(ix-3.5)*2.65+((Math.floor(ix/2)-1.5)*.64),z=(iz-3.5)*2.65+((Math.floor(iz/2)-1.5)*.64);
+ // Entire scene is a deterministic fictional diorama. No actual locations or assets.
+ sites.push({x,z,w:1.25+rand()*.45,d:1.15+rand()*.55,h:.9+rand()*2.9,rank:rand(),tone:rand()});
+}
+sites.sort((a,b)=>a.rank-b.rank);
+sites.forEach((b,i)=>b.order=i);
+const scale=()=>Math.min(W/37,H/26)*zoom;
+function camera(x,z){return [Math.cos(yaw)*x-Math.sin(yaw)*z, Math.sin(yaw)*x+Math.cos(yaw)*z]}
+function project(v){let [x,z]=camera(v[0],v[2]),s=scale();return [W*.5+x*s,H*.53+(z*Math.sin(pitch)-v[1]*Math.cos(pitch))*s,z*Math.cos(pitch)+v[1]*Math.sin(pitch)]}
+function poly(vs,fill,stroke,width=1){let p=vs.map(project);g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}}
+function line(vs,color,width=1){g.beginPath();vs.map(project).forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function rect(x,z,w,d,y,fill,stroke){poly([[x-w/2,y,z-d/2],[x+w/2,y,z-d/2],[x+w/2,y,z+d/2],[x-w/2,y,z+d/2]],fill,stroke)}
+function rgba(r,b,a){return `rgba(${r},${b},${a},1)`}
+function mix(a,b,t){return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`}
+function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0)}
+new ResizeObserver(resize).observe(canvas);resize();
+function cuboid(b,active,faces){
+ const {x,z,w,d}=b,y=.09,h=.12+b.h*active,xx=x-w/2,X=x+w/2,zz=z-d/2,Z=z+d/2,top=y+h;
+ const a=[xx,y,zz],c=[X,y,zz],e=[X,y,Z],f=[xx,y,Z],A=[xx,top,zz],C=[X,top,zz],E=[X,top,Z],F=[xx,top,Z];
+ const color=mix([52,72,88],[48,139,143],active),color2=mix([42,58,74],[29,103,116],active),roof=mix([77,94,107],[110,208,185],active);
+ const add=(vs,fill,kind)=>faces.push({vs,fill,kind,b,active,depth:vs.reduce((v,p)=>v+project(p)[2],0)/4});
+ // Only the camera-facing wall on each horizontal axis is rendered.
+ if(Math.sin(yaw)>=0)add([c,e,E,C],color,'x+');else add([f,a,A,F],color,'x-');
+ if(Math.cos(yaw)>=0)add([e,f,F,E],color2,'z+');else add([a,c,C,A],color2,'z-');
+ add([A,C,E,F],roof,'roof');
+}
+function windows(face){
+ const {b,active,kind}=face;
+ if(kind==='roof'||active<.28)return;
+ const v=face.vs, rows=Math.max(1,Math.floor(b.h*active/.52)),cols=3;
+ const lerp=(u,v,t)=>u.map((x,i)=>x+(v[i]-x)*t);
+ const at=(u,t)=>lerp(lerp(v[0],v[1],u),lerp(v[3],v[2],u),t);
+ for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+   let u=(i+.24)/cols,du=.48/cols,t=(j+.29)/rows,dt=.40/rows;
+   poly([at(u,t),at(u+du,t),at(u+du,t+dt),at(u,t+dt)],(i+j+b.order)%4===0?'#d0f1d4':'#163b48');
+ }
+}
+function draw(now){
+ g.setTransform(dpr,0,0,dpr,0,0);
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a1825');bg.addColorStop(1,'#0b2130');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ // Fine drafting grid provides spatial context without pretending to be a geographic map.
+ for(let k=0;k<20;k++){let y=50+k*29;g.strokeStyle='#14304077';g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ const size=24.8;
+ // floating foundation slab, its front edges shaded by depth
+ const corners=[[-size/2,-.65,-size/2],[size/2,-.65,-size/2],[size/2,-.65,size/2],[-size/2,-.65,size/2]];
+ const tops=corners.map(v=>[v[0],0,v[2]]);
+ const sideFaces=corners.map((v,i)=>[v,corners[(i+1)%4],tops[(i+1)%4],tops[i]]);
+ sideFaces.sort((a,b)=>a.reduce((q,v)=>q+project(v)[2],0)-b.reduce((q,v)=>q+project(v)[2],0));
+ sideFaces.forEach((vs,i)=>poly(vs,i%2?'#182b39':'#203747','#385063'));
+ rect(0,0,size,size,0,'#213645','#567787');
+ // Broad roads and blocks: purely illustrative, no routing or actual infrastructure mapping.
+ for(let k=-3;k<=3;k+=2){let v=k*3.0;rect(v,0,.78,24.2,.013,'#132430');rect(0,v,24.2,.78,.015,'#132430');
+  for(let j=-11;j<=11;j+=1.5){line([[v,.022,j],[v,.022,j+.57]],'#5d7480',.8);line([[j,.023,v],[j+.57,.023,v]],'#5d7480',.8)}
+ }
+ for(let b of sites){rect(b.x,b.z,2.12,2.12,.025,'#344c55','#405e64');rect(b.x,b.z,b.w+.18,b.d+.18,.039,'#233a46','#71858c');}
+ // Fractional symbolic building completion. Same scale for all compared trajectories.
+ const faces=[];
+ for(let b of sites){
+   let active=Math.max(0,Math.min(1,displayShare*sites.length-b.order));
+   cuboid(b,active,faces);
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(let face of faces){poly(face.vs,face.fill,'#122b38',.65);windows(face)}
+ // Small moving light accents on the peripheral frame, not physical vehicles or live telemetry.
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const t=now*.00015%1;
+   for(let i=0;i<3;i++){let u=(t+i/3)%1, x=-11.8+u*23.6;let q=project([x,.12,12.05]);g.beginPath();g.arc(q[0],q[1],2,0,Math.PI*2);g.fillStyle='#78d7c4aa';g.fill()}
+ }
+ // orientation widget
+ const ox=W-48,oy=H-52;g.font='10px system-ui';g.textAlign='center';g.fillStyle='#b1c7d5';
+ for(let [x,z,label] of [[1,0,'X'],[0,1,'Z']]){let [a,b]=camera(x,z);g.beginPath();g.moveTo(ox,oy);g.lineTo(ox+a*24,oy+b*16);g.strokeStyle='#81b5b8';g.lineWidth=1.5;g.stroke();g.fillText(label,ox+a*31,oy+b*21)}
+}
+function paths(){let c=current.c,p=current.p;return {observed:[...c.history,...c.actual],model:[...c.history,...p],persistence:[...c.history,...c.persistence]}}
+function at(q,t){let x=t/100,i=Math.min(2,Math.floor(x));return q[i]+(q[i+1]-q[i])*(x-i)}
+function spark(qs,denom){const X=i=>18+i*78,Y=v=>61-48*v/denom;const colors={observed:'#9abfff',model:'#6de5ca',persistence:'#8495a5'};let v='<path d="M18 61H252" stroke="#345064"/>';
+ for(let [k,q] of Object.entries(qs)){v+=`<polyline points="${q.map((n,i)=>X(i)+','+Y(n)).join(' ')}" fill="none" stroke="${colors[k]}" stroke-width="${k===series?2.7:1.2}" opacity="${k===series?1:.55}" ${k==='persistence'?'stroke-dasharray="4 4"':''}/>`}
+ const x=18+position/100*78,y=Y(at(qs[series],position));v+=`<line x1="${x}" y1="8" x2="${x}" y2="66" stroke="#e0f2fa" opacity=".6"/><circle cx="${x}" cy="${y}" r="4" fill="${colors[series]}" stroke="#10202c" stroke-width="1.5"/>`;by('worldSpark').innerHTML=v;
+}
+function update(force=false){
+ if(!current)return;const tick=Math.round(position);if(tick===lastUI&&!force)return;lastUI=tick;series=by('worldSeries').value;
+ const qs=paths(),val=at(qs[series],position),denom=Math.max(1,...Object.values(qs).flat());
+ share=Math.max(0,Math.min(1,val/denom));
+ by('worldCount').textContent=fmt(val);by('worldBar').style.width=(100*share).toFixed(2)+'%';by('worldShare').textContent=Math.round(100*share)+'% of chart max';
+ by('worldObserved').textContent=fmt(at(qs.observed,position));by('worldPredicted').textContent=fmt(at(qs.model,position));
+ const year=2014+position/100, exact=Math.abs(position-Math.round(position/100)*100)<.001;
+ by('sceneYear').textContent=exact?'FY'+Math.round(year):'FY'+Math.floor(year)+' → '+(Math.floor(year)+1);
+ const source=position<=100?'Observed history':series==='model'?'Neural forecast':series==='observed'?'Held-out historical outcome':'Persistence baseline';
+ by('scenePhase').textContent=source+(exact?'':' · interpolated');by('worldSource').textContent=source+(exact?'':' · interpolated visual state');
+ by('worldTime').value=tick;by('timelineLabel').textContent='Recovery timeline · '+(exact?'annual observation':'visual interpolation');
+ document.querySelectorAll('#worldYears span').forEach(x=>x.classList.toggle('active',Number(x.dataset.t)===tick));
+ by('studioNote').textContent=(Object.keys(refreshed).length?'Refreshed historical inference':'Fixed historical benchmark')+' · Visual scale uses the maximum count across compared trajectories for the selected cohort; not a measured restoration percentage.';
+ spark(qs,denom);
+ const chart=by('chart');chart.querySelector('#studioCursor')?.remove();let line=document.createElementNS('http://www.w3.org/2000/svg','line');line.id='studioCursor';line.setAttribute('x1',65+position/100*200);line.setAttribute('x2',65+position/100*200);line.setAttribute('y1',28);line.setAttribute('y2',245);line.setAttribute('stroke','#d8f4ff');line.setAttribute('stroke-dasharray','3 5');line.setAttribute('opacity','.7');chart.append(line);
+}
+function play(v){playing=v;by('worldPlay').textContent=v?'Ⅱ Pause':'▶ Play';by('worldPlay').setAttribute('aria-pressed',String(v));if(v&&position>=300)position=0}
+function setOrbit(v){orbit=v;by('orbit').textContent=v?'Orbit on':'Orbit off';by('orbit').setAttribute('aria-pressed',String(v))}
+function frame(now){const dt=last?Math.min(64,now-last):0;last=now;
+ if(playing){position=Math.min(300,position+dt*.036*Number(by('worldSpeed').value));if(position===300)play(false);update()}
+ if(orbit&&!drag)yaw+=dt*.00016;
+ displayShare+=(share-displayShare)*Math.min(1,dt*.012);if(Math.abs(share-displayShare)<.0001)displayShare=share;
+ draw(now);requestAnimationFrame(frame)
+}
+by('worldPlay').onclick=()=>play(!playing);
+by('worldTime').oninput=e=>{play(false);position=Number(e.target.value);update(true)};
+by('worldYears').onclick=e=>{if(e.target.dataset.t!==undefined){play(false);position=Number(e.target.dataset.t);update(true)}};
+by('worldSeries').onchange=()=>update(true);
+by('worldCohort').onchange=()=>{by('cohort').value=by('worldCohort').value;run();update(true)};
+by('cohort').addEventListener('change',()=>{by('worldCohort').value=by('cohort').value;update(true)});
+by('orbit').onclick=()=>setOrbit(!orbit);
+const changeZoom=v=>{zoom=Math.max(.6,Math.min(1.65,zoom*v))};
+by('zoomIn').onclick=()=>changeZoom(1.14);by('zoomOut').onclick=()=>changeZoom(1/1.14);
+by('camReset').onclick=()=>{yaw=-.62;pitch=.66;zoom=1;setOrbit(false)};
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);setOrbit(false)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.008;pitch=Math.max(.32,Math.min(1.12,pitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY}});
+for(let evt of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(evt,()=>drag=null);
+canvas.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(-e.deltaY*.001))},{passive:false});
+canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-'].includes(e.key)){e.preventDefault();setOrbit(false);if(e.key==='ArrowLeft')yaw-=.15;if(e.key==='ArrowRight')yaw+=.15;if(e.key==='ArrowUp')pitch=Math.min(1.12,pitch+.08);if(e.key==='ArrowDown')pitch=Math.max(.32,pitch-.08);if(e.key==='+')changeZoom(1.14);if(e.key==='-')changeZoom(1/1.14)}});
+ // Recompute after any existing model run, including validated historical API refresh.
+ const originalRun=run;
+ run=function(){const result=originalRun();by('worldCohort').value=by('cohort').value;update(true);return result};
+ by('run').onclick=run;by('cohort').onchange=run;
+ setOrbit(orbit);update(true);displayShare=share;requestAnimationFrame(frame);
+})();
+</script>
+</html>
